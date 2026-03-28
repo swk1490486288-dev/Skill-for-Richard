@@ -12,7 +12,7 @@ __pycache__/
 *.egg-info/
 /.env
 .env
-*.skill
+# *.skill  # 已注释，允许上传技能包文件
 
 # 视频文件
 *.mp4
