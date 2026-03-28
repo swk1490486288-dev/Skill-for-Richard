@@ -1,9 +1,12 @@
 ---
 name: breaking-news-system
 description: 支持自动模式与即时指定模式的高质量国际时政新闻创作系统；当用户需要生成爆款国际时政新闻、进行深度时事分析或快速产出专题报道时使用
+dependency:
+  python:
+    - requests>=2.28.0
 ---
 
-# 两模式爆款新闻编写系统 v2.0
+# 两模式爆款新闻编写系统 v3.0
 
 ## 任务目标
 
@@ -11,9 +14,15 @@ description: 支持自动模式与即时指定模式的高质量国际时政新�
 - 能力包含：选题筛选、深度分析写作、标题创作、去AI化润色、配图生成、合规审核、质量评估
 - 触发条件：用户需要国际时政新闻报道、专题分析、速报新闻创作
 
-## 核心升级（v2.0）
+## 核心升级（v3.0）
 
-### 新增功能
+### v3.0 新增功能（开放性扩展）
+1. **大模型集成层**：支持接入OpenAI、Claude、文心、通义、智谱、DeepSeek等大模型
+2. **信源资源层**：支持接入NewsAPI、GNews、MediaStack等付费信源及RSS订阅源
+3. **统一适配器**：提供标准化的调用接口，简化外部服务接入
+4. **凭证管理**：通过技能商店安全配置API Key
+
+### v2.0 功能
 1. **智能选题引擎**：基于冲突性、时效性、影响力、传播潜力四维评分
 2. **深度核查机制**：信源分级、交叉验证、事实溯源三重保障
 3. **去AI化2.0**：基于困惑度、突发性、认知模式的专业改写
@@ -27,8 +36,49 @@ description: 支持自动模式与即时指定模式的高质量国际时政新�
 
 ## 前置准备
 
-- 无特殊依赖，所有功能由智能体完成
+### 基础依赖
+- Python依赖：`requests>=2.28.0`（用于外部API调用）
 - 超时监控工具：`scripts/timeout_monitor.py`（保障系统稳定性）
+
+### 外部集成配置（可选）
+
+本系统支持开放性扩展，可根据需要接入外部大模型和信源资源。
+
+#### 大模型集成
+
+**支持的厂商**：
+| 厂商 | 模型 | 适用场景 |
+|------|------|----------|
+| OpenAI | GPT-4o, GPT-4 | 通用创作、深度分析 |
+| Anthropic | Claude 3.5 | 长篇报道、复杂分析 |
+| 百度文心 | ERNIE-4.0 | 中文新闻、国内时政 |
+| 阿里通义 | Qwen-Max | 中文内容、配图生成 |
+| 智谱AI | GLM-4 | 批量创作、日常任务 |
+| DeepSeek | DeepSeek-Chat | 成本敏感场景 |
+
+**配置方式**：
+1. 获取对应厂商的API Key
+2. 在技能商店配置凭证（凭证名称：openai_llm、anthropic_llm、wenxin_llm等）
+3. 详细配置指南见 `references/external-integration-guide.md`
+
+**调用工具**：`scripts/llm_adapter.py`
+
+#### 信源资源集成
+
+**支持的信源**：
+| 类型 | 信源 | 特点 |
+|------|------|------|
+| 付费API | NewsAPI | 覆盖广、更新快 |
+| 付费API | GNews | 实时性强、多语言 |
+| 付费API | MediaStack | 来源权威 |
+| 免费RSS | 路透社、BBC、新华社等 | 实时更新、免费使用 |
+
+**配置方式**：
+1. 获取API Key（付费信源）
+2. 在技能商店配置凭证（凭证名称：newsapi、gnews、mediastack等）
+3. RSS订阅无需配置，直接使用
+
+**调用工具**：`scripts/source_adapter.py`
 
 ## 操作步骤
 
@@ -440,11 +490,17 @@ description: 支持自动模式与即时指定模式的高质量国际时政新�
 
 ## 资源索引
 
-- 超时监控工具：见 [scripts/timeout_monitor.py](scripts/timeout_monitor.py)（保障系统稳定性）
-- 写作模板：见 [references/writing-templates.md](references/writing-templates.md)（正文创作时读取）
-- 标题公式：见 [references/headline-formula.md](references/headline-formula.md)（标题创作时读取）
-- 去AI化技巧：见 [references/deai-techniques.md](references/deai-techniques.md)（润色阶段读取）
-- 合规清单：见 [references/compliance-checklist.md](references/compliance-checklist.md)（审核阶段读取）
+### 核心工具
+- 超时监控：[scripts/timeout_monitor.py](scripts/timeout_monitor.py)（保障系统稳定性）
+- 大模型适配器：[scripts/llm_adapter.py](scripts/llm_adapter.py)（外部大模型调用）
+- 信源适配器：[scripts/source_adapter.py](scripts/source_adapter.py)（外部信源获取）
+
+### 参考文档
+- 写作模板：[references/writing-templates.md](references/writing-templates.md)（正文创作时读取）
+- 标题公式：[references/headline-formula.md](references/headline-formula.md)（标题创作时读取）
+- 去AI化技巧：[references/deai-techniques.md](references/deai-techniques.md)（润色阶段读取）
+- 合规清单：[references/compliance-checklist.md](references/compliance-checklist.md)（审核阶段读取）
+- 外部集成指南：[references/external-integration-guide.md](references/external-integration-guide.md)（配置外部服务时读取）
 
 ---
 
@@ -489,7 +545,13 @@ description: 支持自动模式与即时指定模式的高质量国际时政新�
 
 ## 版本更新日志
 
-### v2.0（当前版本）
+### v3.0（当前版本）
+- 新增大模型集成层：支持OpenAI、Claude、文心、通义、智谱、DeepSeek
+- 新增信源资源层：支持NewsAPI、GNews、MediaStack及RSS订阅源
+- 新增统一适配器：提供标准化的外部服务调用接口
+- 新增外部集成指南：详细的配置和使用说明
+
+### v2.0
 - 新增四维选题评分模型
 - 新增信源分级验证机制
 - 新增"实、新、透"三字诀框架
