@@ -1,6 +1,6 @@
 [skill]
-name=""
-description=""
-skill_package=""
-project_name=""
-project_description=""
+  skill_package = "breaking-news-system.skill"
+  name = "breaking-news-system"
+  description = "支持自动模式与即时指定模式的高质量国际时政新闻创作系统；当用户需要生成爆款国际时政新闻、进行深度时事分析或快速产出专题报道时使用"
+  project_name = "两模式新闻技能"
+  project_description = "自动生成爆款国际时政新闻"
